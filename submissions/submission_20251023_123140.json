@@ -1,0 +1,67 @@
+{
+  "submission_id": "submission_20251023_123140",
+  "timestamp": "2025-10-23T12:31:40.677757",
+  "files": [
+    "s41598-025-10674-y.pdf"
+  ],
+  "results": [
+    {
+      "filename": "s41598-025-10674-y.pdf",
+      "format": "Springer Format",
+      "confidence": "90%",
+      "ai_score": "10.17%",
+      "human_score": "89.83%",
+      "ai_confidence": "High",
+      "published_indicators": true,
+      "can_submit": true,
+      "research_analysis": {
+        "is_research_paper": true,
+        "research_score": 171,
+        "confidence": "95.0%",
+        "matched_indicators": [
+          "DOI(25)",
+          "Nature/Scientific_Reports(20)",
+          "Springer(18)",
+          "methods(8)",
+          "results(8)",
+          "discussion(8)",
+          "references(10)",
+          "acknowledgements(6)",
+          "scientific reports(15)",
+          "nature(15)",
+          "springer(12)",
+          "future work(4)",
+          "analysis(2)",
+          "data(2)",
+          "study(2)"
+        ],
+        "sections_found": 4,
+        "total_sections": 10,
+        "citation_matches": 4,
+        "anti_score": 13,
+        "anti_matches": [
+          "skills",
+          "email"
+        ],
+        "has_doi": true,
+        "doi": "10.1038/s41598-025-10674-y",
+        "publisher": "Nature",
+        "auto_qualified": "DOI + Research Sections",
+        "reason": "Research score: 171 - AUTO-QUALIFIED: DOI + Research Sections"
+      },
+      "is_research_paper": true,
+      "text_length": 47569
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {
+    "s41598-025-10674-y.pdf": {
+      "ai_score": 10.17,
+      "human_score": 89.83,
+      "confidence": "High",
+      "method": "Enhanced Heuristic Analysis",
+      "published_indicators": true
+    }
+  },
+  "submission_status": "analyzed"
+}

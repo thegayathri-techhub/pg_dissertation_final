@@ -1,0 +1,50 @@
+{
+  "submission_id": "submission_20251023_122237",
+  "timestamp": "2025-10-23T12:22:37.287360",
+  "files": [
+    "official-latex-template-of-revista-e-and-s-engineering-and-science-ufmt.pdf"
+  ],
+  "results": [
+    {
+      "filename": "official-latex-template-of-revista-e-and-s-engineering-and-science-ufmt.pdf",
+      "format": "E&S Format",
+      "confidence": "70%",
+      "ai_score": "0%",
+      "human_score": "100%",
+      "ai_confidence": "High",
+      "published_indicators": true,
+      "can_submit": true,
+      "research_analysis": {
+        "is_research_paper": true,
+        "research_score": 28,
+        "confidence": "100.0%",
+        "matched_indicators": [
+          "abstract(3)",
+          "resumo(3)",
+          "palavras-chave(3)",
+          "keywords(2)",
+          "doi:(2)",
+          "universidade(2)"
+        ],
+        "sections_found": 6,
+        "total_sections": 16,
+        "metadata_matches": 2,
+        "has_abstract_and_references": false,
+        "reason": "Research score: 28 (threshold: 4)"
+      },
+      "is_research_paper": true,
+      "text_length": 6015
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {
+    "official-latex-template-of-revista-e-and-s-engineering-and-science-ufmt.pdf": {
+      "ai_score": 0,
+      "human_score": 100,
+      "confidence": "High",
+      "method": "Enhanced Heuristic Analysis",
+      "published_indicators": true
+    }
+  },
+  "submission_status": "analyzed"
+}

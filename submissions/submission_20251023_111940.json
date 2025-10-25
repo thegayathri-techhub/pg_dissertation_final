@@ -1,0 +1,30 @@
+{
+  "submission_id": "submission_20251023_111940",
+  "timestamp": "2025-10-23T11:19:40.641390",
+  "files": [
+    "Checklist_Resume.pdf"
+  ],
+  "results": [
+    {
+      "filename": "Checklist_Resume.pdf",
+      "format": "Unknown / Custom Format",
+      "confidence": "0%",
+      "ai_score": "1.02%",
+      "human_score": "98.98%",
+      "ai_confidence": "High",
+      "published_indicators": true,
+      "can_submit": true
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {
+    "Checklist_Resume.pdf": {
+      "ai_score": 1.02,
+      "human_score": 98.98,
+      "confidence": "High",
+      "method": "Enhanced Heuristic Analysis",
+      "published_indicators": true
+    }
+  },
+  "submission_status": "analyzed"
+}

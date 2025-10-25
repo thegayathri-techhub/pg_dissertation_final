@@ -1,0 +1,29 @@
+body {
+  background: linear-gradient(to right, #e3f2fd, #f3e5f5);
+  font-family: 'Poppins', sans-serif;
+}
+
+.card {
+  border: none;
+  background-color: #fff;
+}
+
+h1 {
+  font-weight: 600;
+}
+
+.table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #2196f3, #6a1b9a);
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}

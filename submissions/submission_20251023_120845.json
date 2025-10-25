@@ -1,0 +1,37 @@
+{
+  "submission_id": "submission_20251023_120845",
+  "timestamp": "2025-10-23T12:08:45.345796",
+  "files": [],
+  "results": [
+    {
+      "filename": "Checklist_Resume.pdf",
+      "format": "Not a Research Paper",
+      "confidence": "0%",
+      "ai_score": "N/A",
+      "human_score": "N/A",
+      "ai_confidence": "N/A",
+      "published_indicators": false,
+      "can_submit": false,
+      "research_analysis": {
+        "is_research_paper": false,
+        "research_score": 7,
+        "confidence": "35.0%",
+        "matched_indicators": [
+          "keywords",
+          "analysis",
+          "data",
+          "table",
+          "hypothesis",
+          "statistical"
+        ],
+        "sections_found": 0,
+        "total_sections": 7
+      },
+      "is_research_paper": false,
+      "skip_analysis": true
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {},
+  "submission_status": "analyzed"
+}

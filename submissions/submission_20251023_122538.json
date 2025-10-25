@@ -1,0 +1,57 @@
+{
+  "submission_id": "submission_20251023_122538",
+  "timestamp": "2025-10-23T12:25:38.767108",
+  "files": [
+    "Checklist_Resume.pdf"
+  ],
+  "results": [
+    {
+      "filename": "Checklist_Resume.pdf",
+      "format": "Unknown / Custom Format",
+      "confidence": "0%",
+      "ai_score": "1.02%",
+      "human_score": "98.98%",
+      "ai_confidence": "High",
+      "published_indicators": true,
+      "can_submit": true,
+      "research_analysis": {
+        "is_research_paper": false,
+        "research_score": -33.5,
+        "confidence": "0.0%",
+        "matched_indicators": [
+          "hypothesis(2)",
+          "data analysis(2)",
+          "analysis(1)",
+          "data(1)",
+          "college(0.5)",
+          "university(0.5)",
+          "academic(0.5)",
+          "keywords(1)",
+          "resume(-10)",
+          "summary(-3)",
+          "experience(-3)",
+          "skills(-3)"
+        ],
+        "sections_found": 0,
+        "total_sections": 7,
+        "citation_matches": 0,
+        "anti_score": 42,
+        "has_strong_indicator": false,
+        "reason": "Research score: -33.5 (threshold: 8) - Missing strong research indicators - Anti-indicators found: 42 points"
+      },
+      "is_research_paper": false,
+      "text_length": 11260
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {
+    "Checklist_Resume.pdf": {
+      "ai_score": 1.02,
+      "human_score": 98.98,
+      "confidence": "High",
+      "method": "Enhanced Heuristic Analysis",
+      "published_indicators": true
+    }
+  },
+  "submission_status": "analyzed"
+}

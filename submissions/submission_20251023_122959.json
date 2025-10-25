@@ -1,0 +1,56 @@
+{
+  "submission_id": "submission_20251023_122959",
+  "timestamp": "2025-10-23T12:29:59.758847",
+  "files": [
+    "official-latex-template-of-revista-e-and-s-engineering-and-science-ufmt.pdf"
+  ],
+  "results": [
+    {
+      "filename": "official-latex-template-of-revista-e-and-s-engineering-and-science-ufmt.pdf",
+      "format": "E&S Format",
+      "confidence": "70%",
+      "ai_score": "0%",
+      "human_score": "100%",
+      "ai_confidence": "High",
+      "published_indicators": true,
+      "can_submit": true,
+      "research_analysis": {
+        "is_research_paper": true,
+        "research_score": 49,
+        "confidence": "95.0%",
+        "matched_indicators": [
+          "DOI(25)",
+          "abstract(10)",
+          "doi:(15)",
+          "keywords(2)",
+          "email(-8)"
+        ],
+        "sections_found": 1,
+        "total_sections": 10,
+        "citation_matches": 1,
+        "anti_score": 8,
+        "anti_matches": [
+          "email"
+        ],
+        "has_doi": true,
+        "doi": "10.18607/es20252001",
+        "publisher": "Unknown",
+        "auto_qualified": "Research Paper Override",
+        "reason": "Research score: 49 - AUTO-QUALIFIED: Research Paper Override"
+      },
+      "is_research_paper": true,
+      "text_length": 6015
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {
+    "official-latex-template-of-revista-e-and-s-engineering-and-science-ufmt.pdf": {
+      "ai_score": 0,
+      "human_score": 100,
+      "confidence": "High",
+      "method": "Enhanced Heuristic Analysis",
+      "published_indicators": true
+    }
+  },
+  "submission_status": "analyzed"
+}

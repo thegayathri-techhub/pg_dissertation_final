@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Paper Analyzer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .upload-section { margin-bottom: 30px; padding: 25px; border: 2px dashed #007cba; border-radius: 8px; text-align: center; background: #f8fdff; }
+        .results-section { margin-top: 30px; }
+        .research-card { border: 2px solid #4caf50; padding: 20px; margin: 15px 0; border-radius: 8px; background: #e8f5e8; }
+        .non-research-card { border: 1px solid #ccc; padding: 15px; margin: 10px 0; border-radius: 6px; background: #f9f9f9; color: #666; }
+        .download-section { margin: 25px 0; padding: 20px; background: #f9f9f9; border-radius: 8px; }
+        button { background: #007cba; color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; margin: 5px; }
+        .submit-btn { background: #4caf50; }
+        .debug-info { background: #fff3cd; padding: 10px; margin: 10px 0; border-radius: 5px; font-size: 12px; }
+        .file-input { margin: 15px 0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 style="color: #007cba; text-align: center;">📚 Research Paper Analyzer</h1>
+        
+        <div class="upload-section">
+            <h3>📤 Upload Research Papers (PDF)</h3>
+            <input type="file" id="pdfUpload" multiple accept=".pdf" class="file-input">
+            <button onclick="analyzePDFs()">🔍 Analyze Research Papers</button>
+        </div>
+
+        <div id="loading" style="display: none; text-align: center; padding: 30px;">
+            <div style="border: 4px solid #f3f3f3; border-top: 4px solid #007cba; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 15px;"></div>
+            Analyzing PDFs...
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h3 style="color: #007cba;">📊 Analysis Results</h3>
+            <div id="summary" style="margin-bottom: 20px; padding: 15px; background: #e8f4fd; border-radius: 8px;"></div>
+            <div id="resultsContainer"></div>
+            
+            <div class="download-section">
+                <h4>📥 Download Report</h4>
+                <button onclick="downloadReport('csv')">📊 CSV Report</button>
+                <button onclick="downloadReport('txt')">📄 Text Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function analyzePDFs() {
+            const fileInput = document.getElementById('pdfUpload');
+            const files = fileInput.files;
+            
+            if (files.length === 0) {
+                alert('Please select PDF files');
+                return;
+            }
+
+            console.log(`📁 Uploading ${files.length} files:`);
+            for (let file of files) {
+                console.log(`  - ${file.name} (${file.size} bytes)`);
+            }
+
+            const formData = new FormData();
+            for (let i = 0; i < files.length; i++) {
+                formData.append('pdfs', files[i]);
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+
+            fetch('/analyze', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error('Server error: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Analysis results received:', data);
+                document.getElementById('loading').style.display = 'none';
+                displayResults(data);
+                document.getElementById('resultsSection').style.display = 'block';
+            })
+            .catch(error => {
+                console.error('Error details:', error);
+                document.getElementById('loading').style.display = 'none';
+                alert('Error analyzing files: ' + error.message);
+            });
+        }
+
+        function displayResults(data) {
+            const container = document.getElementById('resultsContainer');
+            const summary = document.getElementById('summary');
+            container.innerHTML = '';
+
+            // Store for downloads
+            window.currentResults = data;
+
+            if (data.error) {
+                container.innerHTML = `<div style="color: red; padding: 20px; text-align: center;">Error: ${data.error}</div>`;
+                return;
+            }
+
+            // Update summary
+            summary.innerHTML = `
+                <strong>📈 Summary:</strong> Processed ${data.total_files || data.results.length} files, 
+                Found ${data.research_papers_count || data.results.filter(r => r.is_research_paper).length} research papers
+            `;
+
+            if (!data.results || data.results.length === 0) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #666;">No files were processed.</div>';
+                return;
+            }
+
+            const researchPapers = data.results.filter(r => r.is_research_paper);
+            const nonResearch = data.results.filter(r => !r.is_research_paper);
+
+            // Research papers
+            if (researchPapers.length > 0) {
+                const header = document.createElement('h4');
+                header.innerHTML = `✅ Research Papers Found (${researchPapers.length})`;
+                header.style.color = '#4caf50';
+                container.appendChild(header);
+
+                researchPapers.forEach(paper => {
+                    const card = document.createElement('div');
+                    card.className = 'research-card';
+                    card.innerHTML = `
+                        <h4>${paper.filename}</h4>
+                        <p><strong>Format:</strong> ${paper.format} (${paper.confidence})</p>
+                        <p><strong>Research Confidence:</strong> ${paper.research_analysis.confidence}</p>
+                        <p><strong>AI Detection:</strong> ${paper.ai_score} AI, ${paper.human_score} Human (${paper.ai_confidence})</p>
+                        <p><strong>Published Indicators:</strong> ${paper.published_indicators ? 'Yes' : 'No'}</p>
+                        <p><strong>Matched Indicators:</strong> ${paper.research_analysis.matched_indicators.join(', ') || 'None'}</p>
+                        ${paper.can_submit ? `
+                            <button class="submit-btn" onclick="submitPaper('${paper.filename}')">
+                                📨 Submit Paper
+                            </button>
+                        ` : '<p style="color: orange;">⚠️ Review required (AI score too high)</p>'}
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // Non-research documents
+            if (nonResearch.length > 0) {
+                const header = document.createElement('h4');
+                header.innerHTML = `📄 Other Documents (${nonResearch.length})`;
+                header.style.color = '#666';
+                header.style.marginTop = '30px';
+                container.appendChild(header);
+
+                nonResearch.forEach(doc => {
+                    const card = document.createElement('div');
+                    card.className = 'non-research-card';
+                    card.innerHTML = `
+                        <strong>${doc.filename}</strong><br>
+                        <strong>Status:</strong> Not a Research Paper<br>
+                        <strong>Reason:</strong> ${doc.research_analysis.reason || 'Low research score'}<br>
+                        <strong>Research Score:</strong> ${doc.research_analysis.research_score} (needs 5)<br>
+                        <strong>Matched Indicators:</strong> ${doc.research_analysis.matched_indicators.join(', ') || 'None'}<br>
+                        <strong>Text Length:</strong> ${doc.text_length || 'Unknown'} characters
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            // Similarity analysis
+            if (data.similarity && data.similarity.length > 0) {
+                const similarityHeader = document.createElement('h4');
+                similarityHeader.innerHTML = `📊 Similarity Analysis`;
+                similarityHeader.style.color = '#007cba';
+                similarityHeader.style.marginTop = '30px';
+                container.appendChild(similarityHeader);
+
+                data.similarity.forEach(sim => {
+                    const simElement = document.createElement('div');
+                    simElement.style.padding = '10px';
+                    simElement.style.borderBottom = '1px solid #eee';
+                    simElement.innerHTML = `
+                        <strong>${sim.file1}</strong> vs <strong>${sim.file2}</strong>: ${sim.similarity} similarity
+                    `;
+                    container.appendChild(simElement);
+                });
+            }
+        }
+
+        function submitPaper(filename) {
+            fetch('/submit-paper', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ filename: filename })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                } else {
+                    alert('✅ Paper submitted successfully!\nStatus: ' + data.submission.status);
+                }
+            })
+            .catch(error => {
+                alert('Submission failed: ' + error.message);
+            });
+        }
+
+        function downloadReport(type) {
+            if (!window.currentResults) {
+                alert('No results to download');
+                return;
+            }
+
+            fetch('/download-report', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    type: type,
+                    results: window.currentResults.results,
+                    similarity: window.currentResults.similarity,
+                    ai_analysis: window.currentResults.ai_analysis
+                })
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Download failed');
+                return response.blob();
+            })
+            .then(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `research_analysis_report_${new Date().getTime()}.${type}`;
+                a.click();
+                URL.revokeObjectURL(url);
+            })
+            .catch(error => {
+                alert('Download error: ' + error.message);
+            });
+        }
+
+        // Add spinner animation
+        const style = document.createElement('style');
+        style.textContent = `@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`;
+        document.head.appendChild(style);
+
+        // Debug: Log file selection
+        document.getElementById('pdfUpload').addEventListener('change', function(e) {
+            console.log('Files selected:', this.files.length);
+            for (let file of this.files) {
+                console.log('  -', file.name, `(${file.size} bytes)`);
+            }
+        });
+    </script>
+</body>
+</html>

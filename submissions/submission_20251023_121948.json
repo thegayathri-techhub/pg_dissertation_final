@@ -1,0 +1,45 @@
+{
+  "submission_id": "submission_20251023_121948",
+  "timestamp": "2025-10-23T12:19:48.181571",
+  "files": [
+    "modelo-de-artigo-para-physicae-organum.pdf"
+  ],
+  "results": [
+    {
+      "filename": "modelo-de-artigo-para-physicae-organum.pdf",
+      "format": "Physicae Organum Format",
+      "confidence": "85%",
+      "ai_score": "0%",
+      "human_score": "100%",
+      "ai_confidence": "High",
+      "published_indicators": true,
+      "can_submit": true,
+      "research_analysis": {
+        "is_research_paper": false,
+        "research_score": 8,
+        "confidence": "40.0%",
+        "matched_indicators": [
+          "abstract",
+          "bibliography",
+          "keywords",
+          "et al"
+        ],
+        "sections_found": 1,
+        "total_sections": 7
+      },
+      "is_research_paper": false,
+      "text_length": 2200
+    }
+  ],
+  "similarity": [],
+  "ai_analysis": {
+    "modelo-de-artigo-para-physicae-organum.pdf": {
+      "ai_score": 0,
+      "human_score": 100,
+      "confidence": "High",
+      "method": "Enhanced Heuristic Analysis",
+      "published_indicators": true
+    }
+  },
+  "submission_status": "analyzed"
+}
